@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: google-maps-scraper
+    env: node
+    buildCommand: |
+      apt-get update && apt-get install -y python3 python3-pip && 
+      pip3 install -r requirements.txt && 
+      python3 -m playwright install chromium && 
+      python3 -m playwright install-deps chromium && 
+      cd frontend && npm install && npm run build
+    startCommand: cd frontend && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+
